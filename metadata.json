@@ -1,0 +1,8 @@
+{
+  "name": "LiDAR Lab BK — Mô Phỏng Hệ Thống LiDAR",
+  "description": "Ứng dụng mô phỏng tương tác công nghệ LiDAR (ToF, FMCW, Coherent, kênh truyền, giới hạn đo, xử lý tín hiệu DSP và ứng dụng thực tế) theo Báo cáo Bài tập lớn môn Kỹ thuật Hệ thống Viễn thông.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
