@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
-import { X, Download, FileText } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, Download, Check } from 'lucide-react';
+import { downloadUserGuidePdf } from '../data/userGuidePdfData';
 
 interface UserGuideModalProps {
   isOpen: boolean;
@@ -35,6 +36,8 @@ const SCENARIO_ROWS = [
 ];
 
 export const UserGuideModal: React.FC<UserGuideModalProps> = ({ isOpen, onClose }) => {
+  const [downloaded, setDownloaded] = useState(false);
+
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -45,6 +48,12 @@ export const UserGuideModal: React.FC<UserGuideModalProps> = ({ isOpen, onClose 
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
+
+  const handleDownloadPdf = () => {
+    downloadUserGuidePdf();
+    setDownloaded(true);
+    window.setTimeout(() => setDownloaded(false), 2500);
+  };
 
   return (
     <div
@@ -64,26 +73,18 @@ export const UserGuideModal: React.FC<UserGuideModalProps> = ({ isOpen, onClose 
               Hướng dẫn sử dụng — Ứng dụng Mô phỏng Quét LiDAR 3D
             </h2>
             <p className="text-xs text-slate-500">
-              Môn Kỹ thuật Hệ thống Viễn thông · Lớp L01 – Nhóm 12 · Trường ĐH Bách Khoa TP.HCM
+              Môn Kỹ thuật Hệ thống Viễn thông · Lớp L03 – Nhóm 11 · Trường ĐH Bách Khoa TP.HCM
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <a
-              href="/Huong_Dan_Su_Dung_LiDAR_Lab_BK.pdf"
-              download="Huong_Dan_Su_Dung_LiDAR_Lab_BK.pdf"
+            <button
+              type="button"
+              onClick={handleDownloadPdf}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-sky-600 text-white hover:bg-sky-700 whitespace-nowrap"
             >
-              <Download className="w-3.5 h-3.5" />
-              Tải PDF
-            </a>
-            <a
-              href="/Huong_Dan_Su_Dung_LiDAR_Lab_BK.doc"
-              download="Huong_Dan_Su_Dung_LiDAR_Lab_BK.doc"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 whitespace-nowrap"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              Tải Word (.doc)
-            </a>
+              {downloaded ? <Check className="w-3.5 h-3.5" /> : <Download className="w-3.5 h-3.5" />}
+              {downloaded ? 'Đã tải PDF' : 'Tải PDF'}
+            </button>
             <button
               type="button"
               onClick={onClose}

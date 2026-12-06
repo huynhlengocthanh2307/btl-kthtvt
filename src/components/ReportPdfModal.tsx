@@ -17,8 +17,8 @@ export const ReportPdfModal: React.FC<ReportPdfModalProps> = ({
   onClose,
   src = DEFAULT_PDF_PATH,
   title = 'Báo cáo BTL gốc — Môn Kỹ thuật Hệ thống Viễn thông (Chủ đề: LiDAR)',
-  subtitle = 'Lớp L01 – Nhóm 12 · Trường ĐH Bách Khoa TP.HCM',
-  downloadName = 'Bao_cao_BTL_LiDAR_L01_Nhom12.pdf',
+  subtitle = 'Lớp L03 – Nhóm 11 · Trường ĐH Bách Khoa TP.HCM',
+  downloadName = 'Bao_cao_BTL_LiDAR_L03_Nhom11.pdf',
 }) => {
   useEffect(() => {
     if (!isOpen) return;

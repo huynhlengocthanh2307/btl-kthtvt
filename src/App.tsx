@@ -3,6 +3,7 @@ import { SpatialScannerLab } from './components/SpatialScannerLab';
 import { ReportPdfModal } from './components/ReportPdfModal';
 import { UserGuideModal } from './components/UserGuideModal';
 import { SCENARIOS, ScenarioId } from './simulation/spatialScenes';
+import { downloadUserGuidePdf } from './data/userGuidePdfData';
 
 export default function App() {
   const [scenario, setScenario] = useState<ScenarioId>('autonomous');
@@ -96,7 +97,7 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white mt-4">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <div>
-            Mô phỏng Quét LiDAR 3D · Kỹ thuật Hệ thống Viễn thông · ĐH Bách Khoa TP.HCM (L01 – Nhóm 12)
+            Mô phỏng Quét LiDAR 3D · Kỹ thuật Hệ thống Viễn thông · ĐH Bách Khoa TP.HCM (L03 – Nhóm 11)
           </div>
           <div className="flex items-center gap-3 flex-wrap">
             <button
@@ -107,21 +108,13 @@ export default function App() {
               Xem hướng dẫn
             </button>
             <span className="text-slate-300" aria-hidden="true">·</span>
-            <a
-              href="/Huong_Dan_Su_Dung_LiDAR_Lab_BK.pdf"
-              download="Huong_Dan_Su_Dung_LiDAR_Lab_BK.pdf"
+            <button
+              type="button"
+              onClick={downloadUserGuidePdf}
               className="text-sky-700 hover:underline font-medium whitespace-nowrap"
             >
               Tải hướng dẫn (PDF)
-            </a>
-            <span className="text-slate-300" aria-hidden="true">·</span>
-            <a
-              href="/Huong_Dan_Su_Dung_LiDAR_Lab_BK.doc"
-              download="Huong_Dan_Su_Dung_LiDAR_Lab_BK.doc"
-              className="text-slate-600 hover:text-slate-900 hover:underline font-medium whitespace-nowrap"
-            >
-              Bản Word (.doc)
-            </a>
+            </button>
           </div>
         </div>
       </footer>

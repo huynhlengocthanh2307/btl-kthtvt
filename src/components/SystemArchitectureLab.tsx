@@ -294,7 +294,7 @@ export const SystemArchitectureLab: React.FC<SystemArchitectureLabProps> = ({ on
             <div className="text-xs text-slate-600 space-y-1">
               <div><strong className="text-slate-800">Môn học:</strong> Kỹ thuật Hệ thống Viễn thông</div>
               <div><strong className="text-slate-800">GVHD:</strong> TS. Nguyễn Thanh Tuấn</div>
-              <div><strong className="text-slate-800">Lớp / Nhóm:</strong> L01 – Nhóm 12 (Tháng 11, 2025)</div>
+              <div><strong className="text-slate-800">Lớp / Nhóm:</strong> L03 – Nhóm 11 (Tháng 11, 2025)</div>
             </div>
             <div className="pt-2 border-t border-slate-100">
               <div className="text-xs font-semibold text-slate-800 mb-1.5">Thành viên thực hiện:</div>

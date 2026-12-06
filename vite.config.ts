@@ -9,6 +9,35 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'resolve-og-image-absolute-url',
+        transformIndexHtml(html: string): string {
+          const normalizeOrigin = (raw?: string): string => {
+            const cleaned = (raw || '').trim().replace(/\/+$/, '');
+            if (!cleaned || cleaned.includes('MY_APP_URL')) return '';
+            if (/^https?:\/\//i.test(cleaned)) return cleaned;
+            return `https://${cleaned}`;
+          };
+          const origin =
+            normalizeOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL) ||
+            normalizeOrigin(process.env.VERCEL_URL) ||
+            normalizeOrigin(process.env.URL) ||
+            normalizeOrigin(process.env.DEPLOY_PRIME_URL) ||
+            normalizeOrigin(process.env.CF_PAGES_URL) ||
+            normalizeOrigin(process.env.APP_URL);
+          if (!origin) {
+            return html;
+          }
+          const absoluteImg = `${origin}/og-image.png`;
+          return html
+            .replaceAll('content="/og-image.png"', `content="${absoluteImg}"`)
+            .replaceAll('"image": "/og-image.png"', `"image": "${absoluteImg}"`)
+            .replace(
+              '<meta property="og:type" content="website" />',
+              `<meta property="og:type" content="website" />\n    <meta property="og:url" content="${origin}/" />\n    <link rel="canonical" href="${origin}/" />`
+            );
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
